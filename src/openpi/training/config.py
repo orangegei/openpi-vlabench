@@ -626,6 +626,18 @@ _CONFIGS = [
         batch_size=12,
     ),
     TrainConfig(
+        name="pi0_vlabench_primitive",
+        model=pi0.Pi0Config(),
+        data=LeRobotVLABenchDataConfig(
+            repo_id="vlabench/vlabench_ft_primitive",
+            assets=AssetsConfig(asset_id="vlabench/vlabench_ft_primitive"),
+            base_config=DataConfig(
+                local_files_only=True,
+                prompt_from_task=True,
+            ),
+        ),
+    ),
+    TrainConfig(
         name="pi0_vlabench_primitive_lora",
         model=pi0.Pi0Config(paligemma_variant="gemma_2b_lora"),
         data=LeRobotVLABenchDataConfig(
@@ -671,7 +683,6 @@ _CONFIGS = [
         num_train_steps=30_000,
         batch_size=6,
     ),
-    
     TrainConfig(
         name="pi0_fast_real_mahjong_lora",
         model=pi0_fast.Pi0FASTConfig(action_dim=7, action_horizon=10, max_token_len=180, paligemma_variant="gemma_2b_lora"),
@@ -687,7 +698,7 @@ _CONFIGS = [
         batch_size=6,
     ),
     
-        TrainConfig(
+    TrainConfig(
         name="pi0_vlabench_composite_lora",
         model=pi0.Pi0Config(paligemma_variant="gemma_2b_lora"),
         data=LeRobotVLABenchDataConfig(
